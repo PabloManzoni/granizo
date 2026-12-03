@@ -50,7 +50,7 @@
       // Botonera de desarrollo: solo en local, nunca en producción.
       if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) import('/dev.js');
     </script>
-    <!-- Contador de visitas (panel.tuggsy.com): sin cookies ni datos personales. -->
-    <script>try{navigator.sendBeacon("https://panel.tuggsy.com/v","")}catch(e){}</script>
+    <!-- Contador de visitas (panel.tuggsy.com): número anónimo al azar en este navegador; sin cookies, nombres ni IP. -->
+    <script>try{var i="";try{i=localStorage.getItem("tg_v")||"";if(!i){i=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem("tg_v",i)}}catch(e){}navigator.sendBeacon("https://panel.tuggsy.com/v",JSON.stringify({i:i,p:location.pathname,r:document.referrer,w:screen.width,h:screen.height,s:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,l:navigator.language}))}catch(e){}</script>
   </body>
 </html>
